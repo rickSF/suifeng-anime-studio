@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="432" viewBox="0 0 1280 432" role="img" aria-labelledby="title desc">
+  <title id="title">随风漫剧台 · SuiFeng Anime Studio</title>
+  <desc id="desc">暮色山谷，圆月映着飞鸟和檐角。画面下方的剪辑时间线连起各个镜头。</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1=".2" x2="1" y2=".7">
+      <stop stop-color="#101e2d"/><stop offset=".48" stop-color="#214054"/><stop offset=".82" stop-color="#527482"/><stop offset="1" stop-color="#b78371"/>
+    </linearGradient>
+    <linearGradient id="moon" x2="0" y2="1"><stop stop-color="#fff1c9"/><stop offset="1" stop-color="#f8ad73"/></linearGradient>
+    <radialGradient id="haze"><stop stop-color="#ffc486" stop-opacity=".53"/><stop offset="1" stop-color="#ffc486" stop-opacity="0"/></radialGradient>
+    <linearGradient id="paper" x2="1" y2="0"><stop stop-color="#fff9e8"/><stop offset="1" stop-color="#fad6a8"/></linearGradient>
+    <linearGradient id="shade"><stop stop-color="#102132"/><stop offset=".58" stop-color="#102132" stop-opacity="0"/></linearGradient>
+    <clipPath id="frame"><rect width="1280" height="432" rx="22"/></clipPath>
+    <pattern id="ticks" width="16" height="9" patternUnits="userSpaceOnUse"><path d="M0 0v8" stroke="#d4e2de"/></pattern>
+    <path id="bird" d="M-19 -6 Q-7 -7 0 1 Q9 -6 21 -2 Q9 -3 0 5 Q-7 -3 -19 -6Z" fill="#1e3443"/>
+    <g id="roof">
+      <path d="M-53 0 Q-26 2 0 -27 Q26 2 53 0 Q46 6 35 7 H-35 Q-46 6 -53 0Z"/>
+      <path d="M-31 5H31V27H-31Z"/>
+      <path d="M-23 11H-2V22H-23ZM2 11H23V22H2Z" fill="#eb9c69"/>
+      <path d="M-16 10V24M-9 10V24M9 10V24M16 10V24" stroke="#1b3540" stroke-width="2.5"/>
+    </g>
+    <g id="pine">
+      <path d="M0 0Q-4 29 -31 42L-15 39L-38 63L-20 59L-48 87L-7 79L-4 112H5L7 79L38 88L23 69L35 71L12 44L28 48L10 27Z"/>
+    </g>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1280" height="432" fill="url(#sky)"/>
+    <ellipse cx="948" cy="158" rx="355" ry="298" fill="url(#haze)"/>
+    <circle cx="946" cy="162" r="119" fill="url(#moon)"/>
+    <circle cx="946" cy="162" r="133" fill="none" stroke="#fbe3ba" stroke-opacity=".27"/>
+    <g fill="#ffeacd" opacity=".58">
+      <path d="M577 142Q662 132 736 137T921 124Q843 145 756 142T577 142Z"/>
+      <path d="M1004 111Q1090 106 1165 84L1280 77V81Q1114 109 1004 111Z"/>
+      <path d="M783 201Q914 177 1017 185Q928 187 855 198Z"/>
+      <circle cx="594" cy="59" r="1.5"/><circle cx="641" cy="164" r="1.8"/><circle cx="527" cy="217" r="1.1"/><circle cx="1098" cy="61" r="1.6"/>
+    </g>
+    <g fill="#ecad7c" stroke="#ecad7c" stroke-width="1">
+      <path d="M729 59v18m-9-9h18M1158 132v12m-6-6h12M523 121v12m-6-6h12"/>
+    </g>
+    <use href="#bird" transform="translate(889 105) rotate(-14)"/>
+    <use href="#bird" transform="translate(936 126) rotate(9) scale(.7)"/>
+    <use href="#bird" transform="translate(866 136) rotate(-22) scale(.5)"/>
+    <path fill="#c69172" d="M417 285L610 224L703 238L810 209L865 231L998 183L1052 226L1117 207L1219 222L1280 176V432H417Z"/>
+    <path fill="#647c7a" d="M327 281L506 229L630 247L762 184L817 225L867 244L960 223L1022 239L1171 193L1233 246L1280 216V432H327Z"/>
+    <path fill="#38596a" d="M323 270L472 240L579 263L661 217L715 241L736 238L852 284L947 261L983 277L1120 229L1198 250L1280 214V432H323Z"/>
+    <path fill="#e5c394" opacity=".77" d="M598 292Q687 280 777 293T999 285Q941 296 826 307T880 335L727 348L777 308Z"/>
+    <path fill="#1c3a4a" d="M0 269L265 256Q424 255 594 287T939 337L1100 322L1280 272V432H0Z"/>
+    <g fill="#182f3c" transform="translate(1083 176)">
+      <path d="M-1 -40H1L3 -16H-3ZM-39 90H39V135H-39Z"/>
+      <use href="#roof" transform="scale(.77)"/><use href="#roof" transform="translate(0 29) scale(.93)"/>
+      <use href="#roof" transform="translate(0 63) scale(1.14)"/><use href="#roof" transform="translate(0 98) scale(1.35)"/>
+    </g>
+    <g fill="#102938">
+      <use href="#pine" transform="translate(1015 234) scale(.66)"/><use href="#pine" transform="translate(1180 182) scale(1.05)"/>
+      <use href="#pine" transform="translate(1236 134) scale(1.4)"/><use href="#pine" transform="translate(975 261) scale(.5)"/>
+      <path d="M603 432V389Q793 383 927 326L1018 292L1107 282L1179 249L1280 211V432Z"/>
+    </g>
+    <rect width="1280" height="432" fill="url(#shade)"/>
+    <g font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif">
+      <g transform="translate(70 70)" fill="none" stroke="#ffbd89" stroke-width="3.4" stroke-linecap="round">
+        <path d="M0 9H27C42 9 42-9 28-3M6 18H40M0 27H23C37 27 34 41 25 38"/>
+      </g>
+      <text x="132" y="96" font-family="Arial,sans-serif" font-weight="bold" font-size="20" fill="#ffc69d" letter-spacing="3.3">SUIFENG ANIME STUDIO</text>
+      <text x="64" y="217" font-weight="bold" font-size="89" letter-spacing="6" fill="url(#paper)">随风漫剧台</text>
+      <text x="71" y="285" font-size="29" fill="#e3ece9" letter-spacing="3">把故事写进镜头，逐幕成片。</text>
+    </g>
+    <g fill="none" stroke="#ffe3b9" stroke-width="2" opacity=".8">
+      <path d="M678 82V51H709M1193 51H1224V82M678 299V330H709M1193 330H1224V299"/>
+    </g>
+    <rect y="365" width="1280" height="67" fill="#0c1b28" opacity=".85"/>
+    <rect x="71" y="380" width="1139" height="8" fill="url(#ticks)" opacity=".45"/>
+    <g fill="#71aaa6">
+      <rect x="71" y="396" width="180" height="10" rx="3"/><rect x="256" y="396" width="83" height="10" rx="3"/>
+      <rect x="344" y="396" width="237" height="10" rx="3"/><rect x="586" y="396" width="249" height="10" rx="3" fill="#efac77"/>
+      <rect x="840" y="396" width="107" height="10" rx="3"/><rect x="952" y="396" width="258" height="10" rx="3"/>
+    </g>
+    <path fill="#ffddab" d="M703 374H719V382L712 389V417H710V389L703 382Z"/>
+  </g>
+</svg>

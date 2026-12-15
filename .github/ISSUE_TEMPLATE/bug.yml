@@ -1,0 +1,73 @@
+name: 报告软件问题
+description: 提交可复现的故障或异常行为，帮助定位问题。
+title: "[问题] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        此表单将公开发布。先搜索已有问题，若已有人报告，可在原问题下补充信息。
+        请删除密钥、账号、订单号、个人路径和未公开作品。不要附上整份日志、项目或配置文件。
+  - type: input
+    id: version
+    attributes:
+      label: 软件版本
+      description: 可在「问题反馈」窗口标题中查看。
+      placeholder: 例如 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 运行环境
+      description: 填写系统版本和使用的服务类型。如与本地推理相关，可附上显卡与显存。
+      placeholder: 例如 Windows 11 x64，云端视频生成
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: 问题出现在哪一步
+      options:
+        - 下载、解压或启动
+        - 新建项目、剧本或风格
+        - 角色、场景、道具或音色
+        - 分镜或机检
+        - 视频生成或版本选择
+        - 成片或导出
+        - 算力配置、账号或路由
+        - 项目存储、备份或迁移
+        - 问题反馈或其他
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 如何复现
+      description: 从上一个正常状态开始，按顺序写下操作。说明每次都发生还是偶尔发生。
+      placeholder: |
+        1. 打开一个已有项目
+        2. 进入第 04 步
+        3. 点击……
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望看到什么
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际发生了什么
+      description: 可补充已脱敏的错误文字、截图或时间。涉及远端任务时，请说明平台是否已收到任务，无需再次提交。
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: 公开信息检查
+      options:
+        - label: 我已检查正文和附件，确认没有密钥、个人资料或不宜公开的项目内容。
+          required: true
