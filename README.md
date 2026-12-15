@@ -2,11 +2,24 @@
 
 # 随风漫剧台
 
-> 个人非商业用途。请阅读包内适用地区说明及各组件许可。正式下载以 Releases 中已发布且通过签名验证的版本为准。若列表为空，说明首个公开包仍在验收。
+**支持接入本地 Tela 漫剧整合包和 ComfyUI 整合包。** 有现成的整合包，可以直接选择本机目录。也可以把本地工作流与云端服务分配给不同的制作环节，在同一个项目里打磨剧本、管理角色参考图、调整分镜和选用视频版本。
 
-把一个故事做成短剧。你可以先和 AI 讨论人物、情节和对白，定稿后再启动制作。角色参考图、分镜、配音和视频版本跟着项目走，方便回头修改。
+[下载随风漫剧台 · Windows x64](https://github.com/rickSF/suifeng-anime-studio/releases/latest)　·　[查看已知问题](https://github.com/rickSF/suifeng-anime-studio/issues)　·　[报告问题](https://github.com/rickSF/suifeng-anime-studio/issues/new?template=bug.yml)
 
-**Windows x64 · Core 便携版**　[下载与版本说明](https://github.com/rickSF/suifeng-anime-studio/releases/latest)　·　[查看已知问题](https://github.com/rickSF/suifeng-anime-studio/issues)　·　[报告问题](https://github.com/rickSF/suifeng-anime-studio/issues/new?template=bug.yml)
+## 接入本地整合包
+
+主程序和本地整合包分开下载。已有整合包的用户可以跳过下载。只使用云端服务时，无需安装下面两项。
+
+| 整合包与下载入口 | 选择哪个目录 | 在软件里怎样接入 |
+| --- | --- | --- |
+| [**下载 Tela 漫剧整合包 ↗**](https://ncn23j3mkzrg.feishu.cn/wiki/UUW8w5whgiMYSTkBz0DcVuQ2nZd?from=from_copylink) | 包含 `bin/tela.exe`、启动脚本和 `models/diffusion_models` 模型的根目录 | 展开「Tela 漫剧整合包」，选择根目录，校验目录并验证通道。 |
+| [**下载 ComfyUI 整合包 ↗**](https://ncn23j3mkzrg.feishu.cn/wiki/FCWgw0KxaiOe5ckySCWcfUsjn5g?from=from_copylink) | 包含 `ComfyUI/main.py` 的整合包根目录。默认查找 `python/python.exe`，也可指定解释器。 | 展开「ComfyUI 整合包」，校验目录并验证通道。按需导入 API 格式的工作流 JSON。 |
+
+打开「算力与整合包」中的「本地整合包配置」，完成上表步骤后保存配置。再到「算力来源路由」选择需要使用本地算力的环节。**通道验证成功后，仍需设置路由才会用于制作。**
+
+> **下一阶段重点是本地整合包实测与优化。** 目前已支持目录接入与通道校验。不同显卡、驱动、模型和工作流的实际生成表现仍需逐项验证。遇到问题时，请在[反馈表单](https://github.com/rickSF/suifeng-anime-studio/issues/new?template=bug.yml)中选择对应整合包，注明整合包版本、显卡与显存、失败步骤及脱敏报错。无需上传模型或作品。
+
+个人非商业用途。请阅读包内适用地区说明及各组件许可。
 
 ## 第一次使用
 

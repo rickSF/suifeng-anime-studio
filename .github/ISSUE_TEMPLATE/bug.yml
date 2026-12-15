@@ -20,7 +20,7 @@ body:
     id: environment
     attributes:
       label: 运行环境
-      description: 填写系统版本和使用的服务类型。如与本地推理相关，可附上显卡与显存。
+      description: 填写系统版本和使用的服务类型。本地整合包请注明版本、显卡、显存和驱动版本，勿填写个人路径。
       placeholder: 例如 Windows 11 x64，云端视频生成
     validations:
       required: true
@@ -29,6 +29,8 @@ body:
     attributes:
       label: 问题出现在哪一步
       options:
+        - 本地整合包 · Tela
+        - 本地整合包 · ComfyUI
         - 下载、解压或启动
         - 新建项目、剧本或风格
         - 角色、场景、道具或音色

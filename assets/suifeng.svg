@@ -62,6 +62,7 @@
       <text x="132" y="96" font-family="Arial,sans-serif" font-weight="bold" font-size="20" fill="#ffc69d" letter-spacing="3.3">SUIFENG ANIME STUDIO</text>
       <text x="64" y="217" font-weight="bold" font-size="89" letter-spacing="6" fill="url(#paper)">随风漫剧台</text>
       <text x="71" y="285" font-size="29" fill="#e3ece9" letter-spacing="3">把故事写进镜头，逐幕成片。</text>
+      <text x="71" y="334" font-size="24" font-weight="600" fill="#ffd9ad" letter-spacing="1">本地整合包支持　Tela  /  ComfyUI</text>
     </g>
     <g fill="none" stroke="#ffe3b9" stroke-width="2" opacity=".8">
       <path d="M678 82V51H709M1193 51H1224V82M678 299V330H709M1193 330H1224V299"/>
