@@ -16,7 +16,42 @@ concurrency:
   group: public-attestation
   cancel-in-progress: false
 jobs:
+  windows:
+    if: github.repository == 'rickSF/suifeng-anime-studio' && github.ref == 'refs/heads/main' && github.actor == github.repository_owner
+    runs-on: windows-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    steps:
+      - name: Test the reviewed Core runtime on a clean Windows runner
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RID: ${{ inputs.release_id }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:RID -notmatch '^[0-9]+$') { throw 'Invalid release ID' }
+          $api = "repos/$env:GITHUB_REPOSITORY"
+          $draft = gh api "$api/releases/$env:RID" | ConvertFrom-Json
+          $tag = $draft.tag_name
+          if (!$draft.draft -or $draft.target_commitish -ne $env:GITHUB_SHA -or $tag -notmatch '^v[0-9]+\.[0-9]+\.[0-9]+$') { throw 'Expected a versioned draft' }
+          $m = gh api -H 'Accept: application/vnd.github.raw+json' "$api/contents/releases/$tag.json?ref=$env:GITHUB_SHA" | ConvertFrom-Json
+          $file = "SuiFeng-Anime-Studio-$($tag.Substring(1))-Windows-x64.zip"
+          $asset = @($draft.assets | Where-Object name -eq $file)
+          if ($m.file -ne $file -or $m.tag -ne $tag -or $asset.Count -ne 1) { throw 'Unapproved artifact' }
+          gh api -H 'Accept: application/octet-stream' "$api/releases/assets/$($asset[0].id)" > candidate.zip
+          if ($LASTEXITCODE -or (Get-FileHash candidate.zip).Hash -ne $m.sha256) { throw 'Candidate mismatch' }
+          Remove-Item Env:GH_TOKEN
+          Expand-Archive candidate.zip -DestinationPath unpacked
+          Set-Location 'unpacked/SuiFeng Anime Studio'
+          if ((Get-Item H3-Studio.exe).VersionInfo.ProductVersion -ne $tag.Substring(1)) { throw 'Version mismatch' }
+          if (Get-ChildItem backend,engine -Recurse -Include *.py,*.pyc,*.pyo,*.map,SKILL.md) { throw 'Unexpected source' }
+          $env:H3_STUDIO_RELEASE_STRICT='1'
+          $env:H3_STUDIO_ROOT=$PWD.Path
+          & ./runtime/python/python.exe -B -c "from h3studio_backend.__main__ import main; main()" --check-workspace
+          if ($LASTEXITCODE) { throw 'Runtime failed' }
   verify:
+    needs: windows
     if: github.repository == 'rickSF/suifeng-anime-studio' && github.ref == 'refs/heads/main' && github.actor == github.repository_owner
     environment: release
     runs-on: ubuntu-latest
@@ -35,7 +70,7 @@ jobs:
           set -euo pipefail
           [[ "$RID" =~ ^[0-9]+$ ]]
           gh api "repos/$GITHUB_REPOSITORY/releases/$RID" > draft.json
-          jq -e '.draft == true and (.assets | length == 2)' draft.json >/dev/null
+          jq -e --arg sha "$GITHUB_SHA" '.draft == true and .target_commitish == $sha and (.assets | length == 2)' draft.json >/dev/null
           tag=$(jq -r .tag_name draft.json)
           [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
           gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/releases/$tag.json?ref=$GITHUB_SHA" > manifest.json
@@ -47,7 +82,7 @@ jobs:
             gh api -H 'Accept: application/octet-stream' "repos/$GITHUB_REPOSITORY/releases/assets/$asset" > "$name"
           done
           hash=$(jq -r .sha256 manifest.json)
-          [[ "$(awk 'NR==1 {print $1}' "$file.sha256")" == "$hash" ]]
+          printf '%s  %s\n' "$hash" "$file" | diff --strip-trailing-cr - "$file.sha256"
           echo "$hash  $file" | sha256sum --check -
           unzip -tq "$file"
           echo "file=$file" >> "$GITHUB_OUTPUT"
