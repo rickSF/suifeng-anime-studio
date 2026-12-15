@@ -18,10 +18,12 @@ concurrency:
 jobs:
   windows:
     if: github.repository == 'rickSF/suifeng-anime-studio' && github.ref == 'refs/heads/main' && github.actor == github.repository_owner
+    environment: release
     runs-on: windows-latest
     timeout-minutes: 12
     permissions:
-      contents: read
+      # GitHub only exposes unpublished drafts to collaborators with push access.
+      contents: write
     steps:
       - name: Test the reviewed Core runtime on a clean Windows runner
         shell: pwsh
@@ -41,7 +43,13 @@ jobs:
           if ($m.file -ne $file -or $m.tag -ne $tag -or $asset.Count -ne 1) { throw 'Unapproved artifact' }
           gh api -H 'Accept: application/octet-stream' "$api/releases/assets/$($asset[0].id)" > candidate.zip
           if ($LASTEXITCODE -or (Get-FileHash candidate.zip).Hash -ne $m.sha256) { throw 'Candidate mismatch' }
-          Remove-Item Env:GH_TOKEN
+          Set-Content -LiteralPath approved-tag -Value $tag -Encoding ascii
+      - name: Start the approved application without repository credentials
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:GH_TOKEN -or $env:GITHUB_TOKEN) { throw 'Unexpected credential' }
+          $tag = (Get-Content approved-tag -Raw).Trim()
           Expand-Archive candidate.zip -DestinationPath unpacked
           Set-Location 'unpacked/SuiFeng Anime Studio'
           if ((Get-Item H3-Studio.exe).VersionInfo.ProductVersion -ne $tag.Substring(1)) { throw 'Version mismatch' }
@@ -57,7 +65,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     permissions:
-      contents: read
+      # GitHub only exposes unpublished drafts to collaborators with push access.
+      contents: write
       id-token: write
       attestations: write
     steps:
