@@ -4,7 +4,7 @@
 
 **支持接入本地 Tela 漫剧整合包和 ComfyUI 整合包。** 有现成的整合包，可以直接选择本机目录。也可以把本地工作流与云端服务分配给不同的制作环节，在同一个项目里打磨剧本、管理角色参考图、调整分镜和选用视频版本。
 
-[下载随风漫剧台 · Windows x64](https://github.com/rickSF/suifeng-anime-studio/releases/latest)　·　[查看已知问题](https://github.com/rickSF/suifeng-anime-studio/issues)　·　[报告问题](https://github.com/rickSF/suifeng-anime-studio/issues/new?template=bug.yml)
+[下载随风漫剧台 · Windows x64](https://github.com/rickSF/suifeng-anime-studio/releases/latest)　·　[下载使用手册 V1.0（PDF，28 页）](https://github.com/rickSF/suifeng-anime-studio/raw/main/assets/manual-v1.0.pdf)　·　[查看已知问题](https://github.com/rickSF/suifeng-anime-studio/issues)　·　[报告问题](https://github.com/rickSF/suifeng-anime-studio/issues/new?template=bug.yml)
 
 ## 接入本地整合包
 
