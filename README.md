@@ -23,7 +23,7 @@
 
 ## 第一次使用
 
-1. **下载。** 打开 [v1.0.3 发布页](https://github.com/rickSF/suifeng-anime-studio/releases/tag/v1.0.3)，在 **Assets** 中选择 `SuiFeng-Anime-Studio-1.0.3-Windows-x64.zip` 和同名的 `.zip.sha256`。GitHub 自动生成的 Source code 压缩包只包含本仓库的说明文件。
+1. **下载。** 打开 [v1.0.4 发布页](https://github.com/rickSF/suifeng-anime-studio/releases/tag/v1.0.4)，在 **Assets** 中选择 `SuiFeng-Anime-Studio-1.0.4-Windows-x64.zip` 和同名的 `.zip.sha256`。GitHub 自动生成的 Source code 压缩包只包含本仓库的说明文件。
 2. **校验并解压。** 按下方步骤核对下载文件，完整解压到一个新的、可写的目录。打开 `SuiFeng Anime Studio` 文件夹，双击 `H3-Studio.exe`。请保留同目录下的运行组件，并让日志窗口保持开启。
 3. **接入服务。** 在「算力与整合包」中配置并验证自己要用的服务。Core 包不含模型权重、本地 GPU 推理环境、服务账号或额度。界面需要 Microsoft Edge WebView2 运行时。
 4. **选定路由。** 在「算力来源路由」里核对指挥官、图片、配音和视频分别使用的平台、模型与账号。验证通过只说明能连接。实际制作按路由选择调用服务，可能产生第三方费用。
@@ -49,7 +49,7 @@
 在下载目录打开 PowerShell，运行下面的命令。两行摘要应完全一致，字母大小写不影响结果。
 
 ```powershell
-$file = "SuiFeng-Anime-Studio-1.0.3-Windows-x64.zip"
+$file = "SuiFeng-Anime-Studio-1.0.4-Windows-x64.zip"
 (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash
 ((Get-Content -LiteralPath "$file.sha256" -Raw).Trim() -split '\s+')[0]
 ```
@@ -57,7 +57,7 @@ $file = "SuiFeng-Anime-Studio-1.0.3-Windows-x64.zip"
 如果已安装支持发布证明的 GitHub CLI，可继续核验发布来源。
 
 ```powershell
-gh attestation verify SuiFeng-Anime-Studio-1.0.3-Windows-x64.zip --repo rickSF/suifeng-anime-studio
+gh attestation verify SuiFeng-Anime-Studio-1.0.4-Windows-x64.zip --repo rickSF/suifeng-anime-studio
 ```
 
 GitHub Actions 的 Sigstore 证明把文件摘要与本仓库的公开发布工作流关联起来。它验证的是该工作流接收并证明的制品，无法证明公开仓库从源代码重建了应用。此版本未做 Windows 发行商签名。若摘要不符、来源异常或校验失败，请暂停运行，回到发布页核对版本。
